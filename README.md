@@ -42,7 +42,7 @@ Terraform을 사용하여 VPC, Subnet, EC2 등 핵심 인프라 리소스를 코
 
 관리자 노드에서 Bastion Host에 접속하여 인프라 진입을 확인합니다.
 
-Bastion을 통한 사설망 내부 전파는 가능하지만, 외부에서 사설 DB 인스턴스로 직접 접근하는 경로는 철저히 차단된 망 분리 상태를 검증합니다.
+Bastion을 통한 사설망 내부 진입은 가능하지만, 외부에서 사설 DB 인스턴스로 직접 접근하는 경로는 철저히 차단된 망 분리 상태를 검증합니다.
 
 ![B](./images/B.png)
 
@@ -91,7 +91,7 @@ Tailscale 활성화 이후, 이전 단계에서 실패했던 사설 DB로의 직
 ```Bash
 # 시스템 최신화 및 MySQL 설치
 sudo apt-get update && sudo apt-get upgrade -y
-sudo apt-get install -y mysql-server net-cat-openbsd nano
+sudo apt-get install -y mysql-server netcat-openbsd nano
 ```
 
 #### 1.3 Service Configuration
@@ -126,7 +126,7 @@ sudo rm -rf /var/log/mysql/*.log
 history -c && exit
 ```
 
-#### 1.5 Gemerate AMI
+#### 1.5 Generate AMI
 
 * **경로:** [작업] -> [이미지 및 템플릿] -> [이미지 생성]
 
@@ -166,7 +166,7 @@ history -c && exit
     
         * **Tailscale:** 0.0.0.0/0 -> 41641/UDP
 
-        * **SSH** ADMIN_IP -> 22/TCP
+        * **SSH:** ADMIN_IP -> 22/TCP
 
     * **Egress:** ANY → IGW - 외부 통신 허용
 
@@ -176,7 +176,7 @@ history -c && exit
         
         * **MySQL:** BASTION_SG → 3306/TCP
 
-        * **SSH** BASTION_SG → 22/TCP
+        * **SSH:** BASTION_SG → 22/TCP
 
     * **Egress:** ANY → PRIVATE_ROUTE - 응답 트래픽 전송
 
